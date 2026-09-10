@@ -1,0 +1,8 @@
+import { getCurrentApplication } from '../services/enrollment'
+import AppLink from '../components/AppLink'
+
+export default function EnrollmentSuccess() {
+  const application = getCurrentApplication()
+  if (!application) return <main className="private-page"><div className="wrap private-card"><p className="eyebrow">Enrollment portal</p><h1>Your enrollment session has ended.</h1><p>For privacy, submitted information is available only in the browser session where you applied.</p><AppLink href="/enroll" className="btn-primary">Start enrollment</AppLink></div></main>
+  return <main className="private-page"><div className="wrap private-card success-card"><p className="eyebrow">Enrollment received</p><div className="success-mark">✓</div><h1>Your enrollment request has been submitted successfully.</h1><p>Your application has been saved and shared with MN Tech Academy. Please complete the WhatsApp handoff so our team can review it.</p><div className="application-summary"><div><span>Application ID</span><strong>{application.id}</strong></div><div><span>Student</span><strong>{application.fullName}</strong></div><div><span>Track</span><strong>{application.track}</strong></div><div><span>Course</span><strong>{application.course}</strong></div><div><span>Status</span><strong className="status-pill">{application.status}</strong></div><div><span>Submitted</span><strong>{new Date(application.submittedAt).toLocaleDateString()}</strong></div></div><div className="success-actions"><AppLink href="/student-info" className="btn-primary">View student info <span aria-hidden="true">→</span></AppLink><AppLink href="/" className="btn-ghost">Return home</AppLink></div></div></main>
+}
