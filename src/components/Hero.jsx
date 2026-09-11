@@ -52,7 +52,7 @@ export default function Hero() {
         </h1>
         <p className="lead">
           Learn technology through practical lessons, real projects, and clear
-          guidance — whether you are starting fresh or building your next skill.
+          guidance, whether you are starting fresh or building your next skill.
         </p>
         <div className="hero-actions">
           <AppLink href="/enroll" className="btn-primary">Reserve your seat</AppLink>

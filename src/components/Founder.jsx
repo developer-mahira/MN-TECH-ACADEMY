@@ -5,36 +5,36 @@ import mahiraPhoto from '../assets/mahira-noor-new.jpg'
 
 const founders = [
   {
-    name: 'Mahnoor Javed',
-    photo: mahnoorPhoto,
-    role: 'Co-Founder — MERN Stack Developer & AI Agentic Engineer',
-    bio: 'MERN Stack Developer and Frontend Engineer with a growing focus on AI Agentic engineering. Builds responsive, production-ready web apps with HTML5, CSS3, Tailwind CSS, Bootstrap 5, React.js, Next.js, Node.js, Express.js, and MongoDB.',
-    stack: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
-    experience: [
-      'Co-Founder & Full-Stack Development Trainer — MN Tech Academy',
-      'Full-Stack Development Trainer — Auj Computer Institute',
-      'Frontend Developer (Internships) — DevelopersHub Corporation & Apexcify Technologies',
-    ],
-    education: [
-      'Web & App Development — AUJ Computer Institute',
-      'Data Science & Artificial Intelligence — Saylani Mass I.T Training',
-    ],
-  },
-  {
     name: 'Mahira Noor',
     photo: mahiraPhoto,
     role: 'Co-Founder — Full Stack Web & Mobile Application Developer',
     bio: 'Frontend-focused Full Stack Developer building fast, scalable web and mobile applications with React, Next.js, Firebase, Node.js, Flutter, and React Native. 40+ projects delivered across startups and agencies, from pixel-perfect UIs to full-stack production systems and cross-platform mobile apps.',
     stack: ['React.js', 'Next.js', 'Firebase', 'Node.js', 'TypeScript', 'Flutter', 'React Native', 'Git & GitHub'],
     experience: [
-      'Co-Founder & Full Stack Web & Mobile Application Trainer — MN Tech Academy',
-      'Mobile Application Developer — Freelance & Agency Projects',
-      'Backend Developer Intern — Madsgency',
-      'Frontend Developer (Internships) — DevelopersHub Corporation & Apexcify Technologies',
+      'Co-Founder & Full Stack Web & Mobile Application Trainer ( MN Tech Academy )',
+      'Mobile Application Developer ( Freelance & Agency Projects )',
+      'Backend Developer Intern ( Madsgency )',
+      'Frontend Developer (Internships) at ( DevelopersHub Corporation & Apexcify Technologies )',
     ],
     education: [
-      'Web & App Development — Saylani Mass I.T Training',
-      'Data Science & Artificial Intelligence — Saylani Mass I.T Training',
+      'Web & App Development  ( Saylani Mass I.T Training )',
+      'Data Science & Artificial Intelligence ( Saylani Mass I.T Training )',
+    ],
+  },
+  {
+    name: 'Mahnoor Javed',
+    photo: mahnoorPhoto,
+    role: 'Co-Founder — MERN Stack Developer & AI Agentic Engineer',
+    bio: 'MERN Stack Developer and Frontend Engineer with a growing focus on AI Agentic engineering. Builds responsive, production-ready web apps with HTML5, CSS3, Tailwind CSS, Bootstrap 5, React.js, Next.js, Node.js, Express.js, and MongoDB.',
+    stack: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    experience: [
+      'Co-Founder & Full-Stack Development Trainer ( MN Tech Academy )',
+      'Full-Stack Development Trainer ( Auj Computer Institute )',
+      'Frontend Developer (Internships) at (DevelopersHub Corporation & Apexcify Technologies)',
+    ],
+    education: [
+      'Web & App Development ( AUJ Computer Institute )',
+      'Data Science & Artificial Intelligence ( Saylani Mass I.T Training )',
     ],
   },
 ]
