@@ -94,6 +94,7 @@ ALTER TABLE public.enrollments ADD COLUMN IF NOT EXISTS accurate BOOLEAN DEFAULT
 ALTER TABLE public.enrollments ADD COLUMN IF NOT EXISTS policies BOOLEAN DEFAULT TRUE;
 ALTER TABLE public.enrollments ADD COLUMN IF NOT EXISTS false_info BOOLEAN DEFAULT TRUE;
 ALTER TABLE public.enrollments ADD COLUMN IF NOT EXISTS privacy BOOLEAN DEFAULT TRUE;
+ALTER TABLE public.enrollments ADD COLUMN IF NOT EXISTS portal_user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL;
 
 -- 3. Enable Row Level Security (RLS)
 ALTER TABLE public.enrollments ENABLE ROW LEVEL SECURITY;
@@ -105,9 +106,11 @@ CREATE POLICY "Enable insert for all users" ON public.enrollments
     TO anon
     WITH CHECK (true);
 
--- 5. Allow users to select their submitted records
+-- 5. Enrollment details are private. Students can read only the row linked to
+--    their authenticated portal account; server-side admins use the service role.
 DROP POLICY IF EXISTS "Enable select for all users" ON public.enrollments;
-CREATE POLICY "Enable select for all users" ON public.enrollments
+DROP POLICY IF EXISTS "enrollments_owner_read" ON public.enrollments;
+CREATE POLICY "enrollments_owner_read" ON public.enrollments
     FOR SELECT
-    TO anon
-    USING (true);
+    TO authenticated
+    USING (portal_user_id = auth.uid());

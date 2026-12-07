@@ -95,19 +95,13 @@ export async function createApplication(values) {
     throw error
   }
 
-  const { data, error } = await supabase.from('enrollments').insert([payload]).select()
+  const { error } = await supabase.from('enrollments').insert([payload])
 
   if (error) {
     logSupabaseFailure(error, 'enrollments.insert')
     const wrapped = new Error(error.message || 'Enrollment could not be saved.')
     wrapped.code = error.code
     throw wrapped
-  }
-
-  if (!data?.length) {
-    const empty = new Error('Enrollment insert returned no record.')
-    empty.code = 'EMPTY_INSERT'
-    throw empty
   }
 
   const accessToken = crypto.randomUUID()
