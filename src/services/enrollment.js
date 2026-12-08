@@ -83,32 +83,45 @@ function logSupabaseFailure(error, operation) {
 }
 
 export async function createApplication(values) {
-  const random = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(-6)
-  const applicationId = `MNT-${new Date().getFullYear()}-${random}`
-  const submittedAt = new Date().toISOString()
-  const record = buildSessionRecord(values, applicationId, submittedAt)
-  const payload = buildInsertPayload(record)
-
   if (!supabaseConfigured || !supabase) {
     const error = new Error('Enrollment storage is not configured.')
     error.code = 'SUPABASE_NOT_CONFIGURED'
     throw error
   }
 
-  const { error } = await supabase.from('enrollments').insert([payload])
+  const submittedAt = new Date().toISOString()
+  const record = buildSessionRecord(values, '', submittedAt)
+  const payload = buildInsertPayload(record)
+  const { data: generatedId, error } = await supabase.rpc('submit_public_enrollment', { p_payload: payload })
+  let applicationId = generatedId
 
-  if (error) {
-    logSupabaseFailure(error, 'enrollments.insert')
-    const wrapped = new Error(error.message || 'Enrollment could not be saved.')
-    wrapped.code = error.code
+  if (error?.code === 'PGRST202') {
+    // Transitional fallback while the shared-project migration is pending.
+    applicationId = `MNT-${new Date().getFullYear()}-${crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase().slice(-6)}`
+    record.id = applicationId
+    record.application_id = applicationId
+    const { error: legacyInsertError } = await supabase.from('enrollments').insert([buildInsertPayload(record)])
+    if (legacyInsertError) {
+      logSupabaseFailure(legacyInsertError, 'enrollments.insert.legacy_fallback')
+      const wrapped = new Error(legacyInsertError.message || 'Enrollment could not be saved.')
+      wrapped.code = legacyInsertError.code
+      throw wrapped
+    }
+  } else if (error || typeof applicationId !== 'string') {
+    if (error) logSupabaseFailure(error, 'submit_public_enrollment')
+    const wrapped = new Error(error?.message || 'Enrollment could not be saved.')
+    wrapped.code = error?.code
     throw wrapped
   }
+
+  record.id = applicationId
+  record.application_id = applicationId
 
   const accessToken = crypto.randomUUID()
   sessionStorage.setItem(`mn-tech-application-${accessToken}`, JSON.stringify(record))
   sessionStorage.setItem(LAST_APPLICATION_KEY, accessToken)
 
-  sendEnrollmentToWhatsApp(payload)
+  sendEnrollmentToWhatsApp(record)
 
   return record
 }
